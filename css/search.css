@@ -1,0 +1,161 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    animation: loading 0.5s ease  normal ;
+    -webkit-animation: loading 0.5s ease  normal ;
+}
+@keyframes loading {
+  from{
+      opacity: 0;
+  }
+  to{
+      opacity: 1;
+  }
+}
+body{
+  overflow: hidden;
+}
+.searchContent{
+    background-image: url("../image/Rectangle\ 8.jpg");
+    height: 100vh;
+    background-position: center;
+    background-size: cover;
+    color: white;
+    position: relative;
+}
+.shadow{
+    width: 100%;
+    height: 100%;
+    background-color: #0000009d;
+    position: absolute;
+    z-index: 1;
+}
+.container{
+    z-index: 99;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    -webkit-transform: translate(-50%,-50%);
+    -moz-transform: translate(-50%,-50%);
+    -ms-transform: translate(-50%,-50%);
+    -o-transform: translate(-50%,-50%);
+}
+
+.text{
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.InputContainer {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(255, 255, 255);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    padding-left: 15px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.075);
+    width: 300px;
+    margin: auto;
+
+  }
+  
+  .input {
+    width: 90%;
+    height: 100%;
+    border: none;
+    outline: none;
+    font-size: 0.9em;
+    caret-color: #826300;
+  }
+  
+  .labelforsearch {
+    cursor: text;
+    padding: 0px 12px;
+  }
+  
+  .searchIcon {
+    width: 13px;
+  }
+  
+  .border {
+    height: 40%;
+    width: 1.3px;
+    background-color: rgb(223, 223, 223);
+  }
+  
+  .micIcon {
+    width: 12px;
+  }
+  
+  .micButton {
+    padding: 0px 15px 0px 12px;
+    border: none;
+    background-color: transparent;
+    height: 40px;
+    cursor: pointer;
+    transition-duration: .3s;
+  }
+  
+  .searchIcon path {
+    fill: rgb(114, 114, 114);
+  }
+  
+  .micIcon path {
+    fill: #826300;
+  }
+  
+  .micButton:hover {
+    background-color: rgb(255, 230, 230);
+    transition-duration: .3s;
+  }
+  .items{
+    background-color: white;
+    padding: 30px 20px;
+
+    color: black;
+    position: absolute;
+    width: max-content;
+    height: 325px;
+    overflow-y: scroll;
+    left: 50%;
+    transform: translateX(-50%);
+    -webkit-transform: translateX(-50%);
+    -moz-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    -o-transform: translateX(-50%);
+    display: none;
+}
+  ul{
+    list-style-type: none;
+  }
+  li{
+    margin-bottom: 10px;
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-gap: 20px;
+    align-items: center;
+    cursor: pointer;
+  }
+  li img{
+    width: 50px;
+    margin-right: 10px;
+  }
+  .show{
+    display: block;
+  }
+  .small{
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .listHidden{
+    display: none;
+  }
+  ul li div{
+    text-transform: lowercase;
+  }
