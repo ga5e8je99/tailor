@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci",
+  "buildCommand": "prisma generate && prisma db push --skip-generate && nest build",
+  "outputDirectory": "public",
+  "functions": { "api/index.js": { "includeFiles": "dist/**", "maxDuration": 30 } },
+  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index.js" }]
+}
