@@ -1,0 +1,189 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  TAILORING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum ServiceType {
+  TAILORING_ALTERATION
+  MADE_TO_ORDER
+  MADE_TO_MEASURE
+  WEDDING_BESPOKE
+}
+
+enum AppointmentStatus {
+  PENDING
+  CONFIRMED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum InquiryStatus {
+  NEW
+  READ
+  RESOLVED
+}
+
+model User {
+  id           String                 @id @default(uuid())
+  firstName    String
+  lastName     String
+  email        String                 @unique
+  passwordHash String
+  phone        String?
+  address      String?
+  city         String?
+  role         Role                   @default(CUSTOMER)
+  measurements MeasurementProfile?
+  orders       Order[]
+  appointments TailoringAppointment[]
+  createdAt    DateTime               @default(now())
+  updatedAt    DateTime               @updatedAt
+}
+
+model MeasurementProfile {
+  id            String   @id @default(uuid())
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  neck          Float?
+  chest         Float?
+  waist         Float?
+  hips          Float?
+  shoulder      Float?
+  sleeveLength  Float?
+  jacketLength  Float?
+  trouserLength Float?
+  height        Float?
+  weight        Float?
+  fitPreference String   @default("Regular Fit")
+  notes         String?
+  updatedAt     DateTime @updatedAt
+}
+
+model Category {
+  id          String    @id @default(uuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  imageUrl    String
+  sortOrder   Int       @default(0)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+}
+
+model Product {
+  id          String      @id @default(uuid())
+  name        String
+  slug        String      @unique
+  description String
+  price       Float
+  salePrice   Float?
+  currency    String      @default("EGP")
+  imageUrl    String
+  gallery     String[]
+  fabric      String
+  pattern     String?
+  sizes         String[]
+  colors        String[]
+  colorVariants Json?
+  stock         Int         @default(25)
+  isFeatured  Boolean     @default(false)
+  isWedding   Boolean     @default(false)
+  isActive    Boolean     @default(true)
+  categoryId  String
+  category    Category    @relation(fields: [categoryId], references: [id])
+  orderItems  OrderItem[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model Order {
+  id              String      @id @default(uuid())
+  orderNumber     String      @unique
+  userId          String?
+  user            User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName    String
+  customerEmail   String
+  customerPhone   String
+  shippingAddress String
+  city            String
+  notes           String?
+  paymentMethod   String      @default("CASH_ON_DELIVERY")
+  subtotal        Float
+  discount        Float       @default(0)
+  total           Float
+  promoCode       String?
+  status          OrderStatus @default(PENDING)
+  items           OrderItem[]
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+}
+
+model OrderItem {
+  id            String  @id @default(uuid())
+  orderId       String
+  order         Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId     String
+  product       Product @relation(fields: [productId], references: [id])
+  quantity      Int
+  unitPrice     Float
+  selectedSize  String  @default("L")
+  selectedColor String?
+  customNotes   String?
+}
+
+model TailoringAppointment {
+  id               String            @id @default(uuid())
+  userId           String?
+  user             User?             @relation(fields: [userId], references: [id], onDelete: SetNull)
+  fullName         String
+  email            String
+  phone            String
+  serviceType      ServiceType
+  locationType     String            @default("STORE")
+  address          String?
+  preferredDate    DateTime
+  preferredTime    String
+  garmentType      String
+  fabricPreference String?
+  measurementsJson Json?
+  notes            String?
+  status           AppointmentStatus @default(PENDING)
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+}
+
+model ContactInquiry {
+  id        String        @id @default(uuid())
+  fullName  String
+  email     String
+  phone     String
+  subject   String?
+  message   String
+  status    InquiryStatus @default(NEW)
+  createdAt DateTime      @default(now())
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}

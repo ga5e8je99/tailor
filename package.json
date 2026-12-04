@@ -1,0 +1,15 @@
+{
+  "name": "tailor-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TAILOR Bespoke & Menswear Full-Stack Application (Angular + NestJS + PostgreSQL + Prisma)",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run start:dev",
+    "dev:frontend": "npm --prefix frontend run start",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "build": "npm run build:backend && npm run build:frontend",
+    "db:push": "npm --prefix backend run prisma:push",
+    "db:seed": "npm --prefix backend run prisma:seed"
+  }
+}
