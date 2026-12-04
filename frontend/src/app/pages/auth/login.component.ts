@@ -25,7 +25,6 @@ import { ToastService } from '../../core/services/toast.service';
           <div class="demo-bar">
             <span>Quick Fill:</span>
             <button type="button" class="demo-btn" (click)="fillDemo('customer')">Demo Customer</button>
-            <button type="button" class="demo-btn" (click)="fillDemo('admin')">Demo Admin</button>
           </div>
 
           <form (ngSubmit)="submit()">
@@ -199,14 +198,9 @@ export class LoginComponent {
   loading = signal(false);
   showPw = signal(false);
 
-  fillDemo(role: 'admin' | 'customer') {
-    if (role === 'admin') {
-      this.email = 'admin@tailor.com';
-      this.password = 'Admin123!';
-    } else {
-      this.email = 'customer@tailor.com';
-      this.password = 'Customer123!';
-    }
+  fillDemo(role: 'customer') {
+    this.email = 'customer@tailor.com';
+    this.password = 'Customer123!';
   }
 
   submit() {
