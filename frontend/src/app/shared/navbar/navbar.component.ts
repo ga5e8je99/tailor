@@ -540,6 +540,70 @@ import { WishlistService } from '../../core/services/wishlist.service';
         animation: fadeIn 0.25s ease;
       }
     }
+    @media (max-width: 480px) {
+      .nav-inner {
+        gap: 0.4rem;
+        padding: 0 0.75rem;
+      }
+      .brand {
+        gap: 0.4rem;
+        min-width: 0;
+        flex: 0 1 auto;
+      }
+      .brand-logo {
+        width: 30px;
+        height: 30px;
+        flex-shrink: 0;
+      }
+      .brand-name {
+        font-size: 1.2rem;
+        letter-spacing: 0.1em;
+      }
+      .brand-sub {
+        font-size: 0.46rem;
+        letter-spacing: 0.14em;
+        white-space: nowrap;
+      }
+      .nav-actions {
+        gap: 0.25rem;
+        flex-shrink: 0;
+      }
+      .nav-actions .icon-btn,
+      .search-trigger {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+      }
+      .user-chip {
+        padding: 0.4rem 0.6rem;
+      }
+    }
+    @media (max-width: 380px) {
+      .nav-inner {
+        padding: 0 0.6rem;
+        gap: 0.3rem;
+      }
+      .brand-logo {
+        width: 26px;
+        height: 26px;
+      }
+      .brand-name {
+        font-size: 1.05rem;
+        letter-spacing: 0.08em;
+      }
+      .brand-sub {
+        font-size: 0.4rem;
+        letter-spacing: 0.1em;
+      }
+      .nav-actions {
+        gap: 0.2rem;
+      }
+      .nav-actions .icon-btn,
+      .search-trigger {
+        width: 32px;
+        height: 32px;
+      }
+    }
   `,
 })
 export class NavbarComponent {
